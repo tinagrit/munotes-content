@@ -128,7 +128,7 @@ CREATE TABLE Users (
 	uid INTEGER NOT NULL PRIMARY KEY,
 	name VARCHAR(30) NOT NULL,
 	age INTEGER NOT NULL,
-	CONSTRAINT no_minor CHECH(age >= 19)
+	CONSTRAINT no_minor CHECK(age >= 19)
 );
 ```
 
