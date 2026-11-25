@@ -1,7 +1,7 @@
 Lecture 13
 
 ## JSON
-*JavaScript Object Notation* (**JSON**) is more lightweight and easier to parse than [[1_XML#XML|XML]]. It conforms to JavaScript syntax, and is widely used in the web.
+*JavaScript Object Notation* (**JSON**) is more lightweight and easier to parse than [[1_XML and XPath#XML|XML]]. It conforms to JavaScript syntax, and is widely used in the web.
 
 In JSON, **Arrays** and **Objects** are different *things*.
 
@@ -19,21 +19,21 @@ In JSON, **Arrays** and **Objects** are different *things*.
 
 ---
 ## MongoDB
-mongoDB uses JSON for the database to be easy to scale. It has good support for indexing, partitioning, and replication.
+MongoDB uses JSON for the database to be easy to scale. It has good support for indexing, partitioning, and replication.
 
-A mongoDB **database** consists of **collections**. Each collection consists of **documents**. A document is a JSON object with an `_id` attribute.
+A MongoDB **database** consists of **collections**. Each collection consists of **documents**. A document is a JSON object with an `_id` attribute.
 
 ### Querying
-mongoDB uses the **dot notation**. (analogous to [[1_XML#XPath|XPath]]'s `/`) Use a dot `.` to step n the path. Use a JSON object to query with conditions. For example:
+MongoDB uses the **dot notation**. (analogous to [[1_XML and XPath#XPath|XPath]]'s `/`) Use a dot `.` to step n the path. Use a JSON object to query with conditions. For example:
 
 Return all books
 ```js
 db.bibliography.find()
 ```
 
-Books with title "mongoDB"
+Books with title "MongoDB"
 ```js
-db.bibliography.find({title: "mongoDB"})
+db.bibliography.find({title: "MongoDB"})
 ```
 
 Books with title containing "Database" or "database" and price is lower than 50
