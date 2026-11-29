@@ -24,7 +24,7 @@ function explore(G, v):
 ### Traversing entire graph
 *Depth First Search* explores **the entire graph** by repeatedly calling `explore()` until all vertices are explored.
 ```
-function dfs(G)
+function dfs(G):
 	for all v ∈ V:
 		visited(v) = false
 	
