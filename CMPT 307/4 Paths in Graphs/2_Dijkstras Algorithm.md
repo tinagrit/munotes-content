@@ -47,11 +47,11 @@ Putting it all together, we get the Dijkstra's algorithm.
 
 ```
 function Dijkstra(G, l, s):
-	dist(s) = 0
-	
 	for all v ∈ V:
 		dist(v) = ∞
 		prev(v) = null
+	
+	dist(s) = 0
 	
 	H = makequeue(V) using distance values
 	

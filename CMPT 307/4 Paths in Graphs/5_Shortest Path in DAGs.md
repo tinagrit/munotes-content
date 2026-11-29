@@ -9,11 +9,11 @@ This does not require edge lengths to be positive. We can also use this algorith
 
 ```
 function DAG-shortest-path(G, l, s):
-	dist(s) = 0
-	
 	for all v ∈ V:
 		dist(v) = ∞
 		prev(v) = null
+	
+	dist(s) = 0
 		
 	linearize(G)
 	

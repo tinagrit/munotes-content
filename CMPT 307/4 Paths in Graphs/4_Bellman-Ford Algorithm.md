@@ -35,12 +35,12 @@ All edges are updated $|V|-1$ times, resulting in the $O(|V|\cdot |E|)$ procedur
 
 ```
 function Bellman-Ford(G, l, s):
-	dist(s) = 0
-	
 	for all v ∈ V:
 		dist(v) = ∞
 		prev(v) = null
 		
+	dist(s) = 0
+	
 	repeat |V| - 1 times:
 		for all e ∈ E:
 			update(e)
