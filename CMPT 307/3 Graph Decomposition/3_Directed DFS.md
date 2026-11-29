@@ -1,4 +1,4 @@
-Lectures 11-12
+Lectures 11-13
 
 ## Depth First Search for Directed Graphs
 The [[2_Undirected DFS#Traversing entire graph|DFS algorithm]] can be used in [[1_Graphs#Graphs|directed graphs]], called *DGraphs*, only travelling in the **direction of the arrows**.
@@ -100,4 +100,51 @@ Sinks and sources are **guaranteed** to exist in every DAG, the linear algorithm
 1. **Find a source**. Output it to the result. Delete it from the graph.
 2. **Repeat** until the graph is empty.
 
+### Strongly Connected Components
+Two nodes $u$, $v$ of a directed graph are **connected** if there is a path both
+$$
+\begin{align}
+\boxed{ u }\to \boxed{ v } &  & \boxed{ v }\to \boxed{ u } \\
+\end{align}
+$$
+We can **partition** the set of vertices $V$ into disjoint sets "***strongly connected components***"
+
+For example, in this graph:
+![[Screenshot 2026-10-28 at 10.42.38 AM.png|400]]
+
+A strongly connected component has all the nodes that are connected. Here:
+- $A$ and $D$ are not connected to any other node. They are their own strongly connected components.
+- $B$ and $E$ are connected.
+	- $B$ and $C$ are *not* connected (for example), because there is an edge from $B$ to $C$, but there is no path going from $C$ to $B$.
+- $C$ and $F$ are connected.
+- $G$, $H$, $K$, $L$, $J$, $I$ are connected, since it forms one big cycle. It acts like a roundabout where all nodes are reachable from each other.
+
+Therefore, we have **5** strongly connected components in this graph.
+
+We can draw a new graph with only the strongly connected components. Each component is called a **meta node** and the graph is called a **meta graph**. 
+
+![[Screenshot 2026-10-28 at 10.50.30 AM.png|400]]
+
+A meta graph ***cannot*** have any cycle, i.e. a **DAG**. If it does, then the meta nodes in the cycle form one strongly connected component, and all of those meta nodes should be one meta node.
+
+In this meta graph: $[D]$ and $[G,H,I,J,K,L]$ are **sink components**.
+
+An algorithm to find strongly connected components:
+- We want to find all strongly connected components in a graph. If we run DFS on a **source** component (for example, in the meta graph above, the $[A]$ component), we will reach **every components**, which is not what we want. We want to separately explore each connected component.
+- Instead, if we run DFS on a **sink** component instead, we will **only** reach nodes inside of the same connected component.
+
+Using these ideas:
+- When we run DFS on a graph $G$, the vertex with the **highest** $\text{post}$ must be a vertex in a **source** component
+- If we reverse all edges in $G$, calling the graph $G^{R}$, the vertex with the highest $\text{post}$ of $G^{R}$ must be a vertex in a **sink** component in the original $G$
+- Now, we can arrange the $\text{post}$ of the reversed DFS in **descending** order. Perform DFS on the original $G$ **in this order**, and we are guaranteed to find strongly connected components **in separate trees**.
+
+```
+function findSCC(G):
+	GR = reverse(G)
+	dfs(GR)
+	[v1,v2,...,vn] = vertices of GR in decending post order
+	
+	for all v ∈ [v1,v2,...,vn]:
+		if not visited(v): explore(v)
+```
 
