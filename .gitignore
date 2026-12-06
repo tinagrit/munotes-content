@@ -5,6 +5,7 @@
 *.pptx
 *.ppt
 tmp.md
+tmp/
 .trash/
 Assignments/
 .stfolder/
